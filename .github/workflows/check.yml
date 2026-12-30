@@ -1,0 +1,69 @@
+# Checks every pull request and every change to main.
+name: Check
+
+on:
+  push:
+    branches: [main]     # pull requests run the checks themselves
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Scripts and settings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: ShellCheck
+        run: git ls-files '*.sh' | xargs shellcheck
+      - name: The settings example is all commented out
+        run: if grep -v '^#' settings.example.conf | grep .; then exit 1; fi
+      - name: yamllint
+        run: |
+          pip install --quiet yamllint
+          yamllint --strict .
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install nginx and a browser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends nginx
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+      - name: Run them
+        run: tests/run.sh
+
+  # The release's file has everything the installer needs.
+  release-file:
+    name: Release file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build it, and install from it in test mode
+        run: |
+          tools/build-release.sh
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf dist/front-desk-*.tar.gz -C "$RUNNER_TEMP/unpacked"
+          export FD_ROOT="$RUNNER_TEMP/box"
+          mkdir -p "$FD_ROOT/etc/iiab/install-flags" "$FD_ROOT/opt/admin/console"
+          touch "$FD_ROOT/etc/iiab/install-flags/iiab-complete"
+          printf 'FRONT_DESK_SIGN_IN=yes\nFRONT_DESK_ADMIN_PASSWORDS=yes\n' > "$RUNNER_TEMP/on.conf"
+          "$RUNNER_TEMP"/unpacked/front-desk-*/install.sh --settings "$RUNNER_TEMP/on.conf"
+
+  # The name a "Protect main" ruleset asks for: it passes only when every job above passed.
+  # Add new jobs to "needs".
+  checks-passed:
+    name: Checks passed
+    if: always()
+    needs: [scripts, tests, release-file]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed
+        run: |
+          echo '${{ toJSON(needs) }}'
+          test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = "false"

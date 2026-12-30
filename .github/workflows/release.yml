@@ -1,0 +1,27 @@
+# When a release is published (tag vX.Y.Z, the same as VERSION), builds its files and attaches them.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  files:
+    name: Files
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - name: Check the tag matches the version
+        run: test "v$(cat VERSION)" = "$TAG" || { echo "::error::The tag is $TAG, and VERSION is $(cat VERSION)"; exit 1; }
+      - name: Build and attach them
+        run: |
+          tools/build-release.sh
+          gh release upload "$TAG" dist/* --clobber

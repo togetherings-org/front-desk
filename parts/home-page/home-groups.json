@@ -1,0 +1,205 @@
+{
+  "about": "The home page's starting groups, written into IIAB's menu.json by home-groups.py. Groups use IIAB's own menu.json keys (tab_names, menu_items_1, menu_items_2, ...); tab_order and tab_start_closed are ours. Tiles are named without their language (kolibri for en-kolibri). zim_tiles names Kiwix sites by the start of their zim_name. A tile's logo_url is one of ours (icons/front-desk-...), or one of IIAB's, used only where the box has it. With logo_from, the picture comes from the app on the box: a file in a Python package, or a full address.",
+  "tab_names": [
+    "Explore",
+    "Learn",
+    "Library",
+    "Collaborate",
+    "Administration"
+  ],
+  "tab_order": [
+    2,
+    3,
+    1,
+    4,
+    5
+  ],
+  "tab_start_closed": [
+    5
+  ],
+  "hide": [
+    "oob",
+    "sample",
+    "test_zim",
+    "test_mod",
+    "credits"
+  ],
+  "place": {
+    "kolibri": 2,
+    "moodle": 2,
+    "sugarizer": 2,
+    "jupyterhub": 2,
+    "calibreweb": 3,
+    "usb": 4,
+    "internetarchive": 3,
+    "front_desk_games": 1,
+    "osm_viewer_v2": 1,
+    "wordpress": 1,
+    "nextcloud": 4,
+    "front_desk_chat": 4,
+    "front_desk_email": 4,
+    "front_desk_pdf_tools": 4,
+    "front_desk_apps": 4,
+    "mediawiki": 4,
+    "map_admin": 5,
+    "front_desk_awstats": 5,
+    "front_desk_munin": 5
+  },
+  "place_by_use": {
+    "zim": 3,
+    "html": 3,
+    "kolibri": 2,
+    "calibreweb": 3,
+    "internetarchive": 3,
+    "map": 1
+  },
+  "order": [
+    "kolibri",
+    "moodle",
+    "sugarizer",
+    "jupyterhub",
+    "@zim",
+    "calibreweb",
+    "internetarchive",
+    "front_desk_games",
+    "osm_viewer_v2",
+    "wordpress",
+    "usb",
+    "nextcloud",
+    "front_desk_chat",
+    "front_desk_email",
+    "front_desk_pdf_tools",
+    "front_desk_apps",
+    "mediawiki",
+    "map_admin",
+    "front_desk_awstats",
+    "front_desk_munin"
+  ],
+  "tiles": {
+    "kolibri": {
+      "title": "Lessons (Kolibri)",
+      "description": "Lessons, exercises, and videos by subject, with your progress",
+      "logo_url": "front-desk-kolibri.png",
+      "logo_from": "kolibri/plugins/default_theme/static/assets/default_theme/kolibri-logo-192.png"
+    },
+    "moodle": {
+      "title": "Courses (Moodle)",
+      "description": "Your teachers' courses, quizzes, and assignments",
+      "logo_url": "front-desk-moodle.png"
+    },
+    "sugarizer": {
+      "title": "Activities (Sugarizer)",
+      "description": "Learning activities for young children",
+      "logo_url": "front-desk-sugarizer.png",
+      "logo_from": "/opt/iiab/sugarizer/icon.png"
+    },
+    "jupyterhub": {
+      "title": "Coding (JupyterHub)",
+      "description": "Coding notebooks for older learners"
+    },
+    "calibreweb": {
+      "title": "Books",
+      "description": "Storybooks, textbooks, and more to read",
+      "logo_url": "front-desk-books.svg"
+    },
+    "usb": {
+      "title": "USB stick",
+      "description": "Open files on the attached USB stick, or save yours to it",
+      "logo_url": "front-desk-usb.svg"
+    },
+    "internetarchive": {
+      "title": "Internet Archive",
+      "description": "Collections saved from the Internet Archive"
+    },
+    "osm_viewer_v2": {
+      "title": "Maps",
+      "description": "Maps of your area and the whole world, with satellite photos",
+      "logo_url": "front-desk-maps.svg"
+    },
+    "nextcloud": {
+      "title": "Files",
+      "description": "Your files and shared folders (Nextcloud)",
+      "start_url": "nextcloud/apps/files/",
+      "logo_url": "front-desk-files.svg"
+    },
+    "mediawiki": {
+      "title": "Wiki",
+      "description": "A wiki the school writes together"
+    },
+    "map_admin": {
+      "title": "Admin Console",
+      "description": "Set up the box, its apps, and its content",
+      "logo_url": "front-desk-admin.svg"
+    }
+  },
+  "zim_tiles": {
+    "wikipedia_en_for-schools": {
+      "title": "Wikipedia",
+      "logo_url": "220px-Wikipedia-logo-v2.svg.png"
+    },
+    "wikipedia_en_for_schools": {
+      "title": "Wikipedia",
+      "logo_url": "220px-Wikipedia-logo-v2.svg.png"
+    },
+    "wikipedia_en_medicine": {
+      "title": "Medical encyclopedia",
+      "description": "Health, illness, and medicines, explained (WikiMed)"
+    },
+    "wiktionary_en": {
+      "title": "Dictionary",
+      "description": "Words, what they mean, and how to say them (Wiktionary)",
+      "logo_url": "220px-Wiktionary-logo.svg.png"
+    }
+  },
+  "new_tiles": {
+    "front_desk_games": {
+      "needs": "games",
+      "start_url": "kolibri/edugame_hub/",
+      "logo_url": "front-desk-games.svg",
+      "title": "Games",
+      "description": "Learning games to play"
+    },
+    "front_desk_pdf_tools": {
+      "needs": "pdf-tools",
+      "start_url": "bentopdf/",
+      "logo_url": "front-desk-pdf-tools.svg",
+      "title": "PDF tools",
+      "description": "Combine, split, fill in, and sign PDF files (BentoPDF)"
+    },
+    "front_desk_apps": {
+      "needs": "apps",
+      "start_url": "app-store/",
+      "logo_url": "front-desk-apps.svg",
+      "title": "Phone apps",
+      "description": "Apps for your Android phone that work without the internet"
+    },
+    "front_desk_chat": {
+      "needs": "chat",
+      "start_url": "nextcloud/apps/spreed/",
+      "logo_url": "front-desk-chat.svg",
+      "title": "Chat",
+      "description": "Message with other people on this box (Nextcloud Talk)"
+    },
+    "front_desk_email": {
+      "needs": "email",
+      "start_url": "nextcloud/apps/mail/",
+      "logo_url": "front-desk-email.svg",
+      "title": "Email",
+      "description": "Email with other people on this box (Nextcloud Mail)"
+    },
+    "front_desk_awstats": {
+      "needs": "awstats",
+      "start_url": "awstats/",
+      "logo_url": "front-desk-awstats.svg",
+      "title": "AWStats",
+      "description": "Visits to the box"
+    },
+    "front_desk_munin": {
+      "needs": "munin",
+      "start_url": "munin/",
+      "logo_url": "front-desk-munin.svg",
+      "title": "Munin",
+      "description": "How busy the box is"
+    }
+  }
+}
