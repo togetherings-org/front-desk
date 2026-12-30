@@ -57,6 +57,17 @@ gone /library/www/html/js-menu/menu-files/menu-defs/en-front_desk_pdf_tools.json
 hasnt "pdf_tools" < "$www/home/menu.json"
 again
 
+echo "- Books and Videos open their own pages of the one library, where Calibre-Web has them"
+has '"start_url": "books/books/stored"' < "$defs/en-calibreweb.json"
+mkdir -p "$box/usr/local/calibre-web-py3/cps"
+echo '    elif data == "videos":' > "$box/usr/local/calibre-web-py3/cps/web.py"
+install_it > /dev/null
+[[ $(menu 'm["menu_items_3"]') == '["en-calibreweb", "en-front_desk_videos"]' ]]
+has '"start_url": "books/videos/stored"' < "$defs/en-front_desk_videos.json"
+again
+rm -r "$box/usr/local/calibre-web-py3"
+install_it > /dev/null
+
 echo "- A Kiwix site added since"
 mkdir -p "$www/common/assets" "$box/library/zims"
 echo '{"test": {"file_name": "test"}, "wiktionary_en_english-only_nopic": {"file_name": "wiktionary_en_english-only_nopic_2026-11", "language": "en"}}' > "$www/common/assets/zim_version_idx.json"

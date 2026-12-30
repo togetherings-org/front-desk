@@ -87,6 +87,17 @@ with sync_playwright() as p:
     assert page.locator("#box-toolbar .home-link").get_attribute("href") == "/home/"
     assert "Box Home" in page.locator("#box-toolbar .home-link").inner_text()
 
+    print("- Which tile you're in: Books and Videos are pages of one library")
+    for address, tile in (("books/stored", "Books"), ("videos/new/0/page/2", "Videos"), ("book/12", None), ("", None)):
+        page.goto(BOX + "/books/" + address)
+        account("signed in as Isatu Kamara")
+        page.locator("#box-toolbar .apps").click()
+        page.locator("#box-toolbar .group-button").first.wait_for()
+        opened = page.locator("#box-toolbar .group-button[aria-expanded=true]").all_inner_texts()
+        here = page.locator("#box-toolbar .tile-link[aria-current]").all_inner_texts()
+        assert len(opened) == 1 and opened[0].startswith("Library"), (address, opened)
+        assert here == ([tile] if tile else []), (address, here)
+
     print("- The theme chosen in the menu, on the home page too")
     page.keyboard.press("Escape")
     page.locator("#box-toolbar .account").click()
