@@ -10,4 +10,5 @@
 - One shared step adds every script to the box's pages. Other projects can add theirs with a small file.
 - If the web server doesn't accept the new settings, its files go back to how they were.
 - The home page's starting groups can come from a file of your own.
-- Left behind: the second Calibre-Web, for videos, since one library is replacing the two (togetherings-org/faya-spot#61).
+- One Calibre-Web library for everything, in place of Faya Spot's second one for videos (togetherings-org/faya-spot#61): the
+  Books and Videos tiles open its page for each, and the menu knows which one you're in.

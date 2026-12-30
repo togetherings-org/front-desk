@@ -30,6 +30,7 @@
     "sugarizer": 2,
     "jupyterhub": 2,
     "calibreweb": 3,
+    "front_desk_videos": 3,
     "usb": 4,
     "internetarchive": 3,
     "front_desk_games": 1,
@@ -60,6 +61,7 @@
     "jupyterhub",
     "@zim",
     "calibreweb",
+    "front_desk_videos",
     "internetarchive",
     "front_desk_games",
     "osm_viewer_v2",
@@ -99,6 +101,7 @@
     },
     "calibreweb": {
       "title": "Books",
+      "start_url": "books/books/stored",
       "description": "Storybooks, textbooks, and more to read",
       "logo_url": "front-desk-books.svg"
     },
@@ -152,6 +155,13 @@
     }
   },
   "new_tiles": {
+    "front_desk_videos": {
+      "needs": "videos",
+      "start_url": "books/videos/stored",
+      "logo_url": "front-desk-videos.svg",
+      "title": "Videos",
+      "description": "Videos to watch, on many subjects"
+    },
     "front_desk_games": {
       "needs": "games",
       "start_url": "kolibri/edugame_hub/",
