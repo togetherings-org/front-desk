@@ -12,6 +12,7 @@
   // @include tiles.js
 
   var CLOSED = "front-desk-home-closed"; // the groups each person closed or opened, on their device
+  var LIBRARY = "/books"; // the installer writes Calibre-Web's address here
   var data = null;
 
   function el(tag, props, children) {
@@ -187,7 +188,7 @@
       sources.push({ title: "Wikipedia and other sites", run: function () { return kiwix(query); } });
     }
     var books = tileFor("calibreweb");
-    if (books) sources.push({ title: tileFor("front_desk_videos") ? "Books, videos, and audio" : books.title, run: function () { return calibre("/books", query); } });
+    if (books) sources.push({ title: tileFor("front_desk_videos") ? "Books, videos, and audio" : books.title, run: function () { return calibre(LIBRARY, query); } });
     var maps = tileFor("osm_viewer_v2");
     if (maps) sources.push({ title: maps.title, run: function () { return places(query); } });
     var files = tileFor("nextcloud");

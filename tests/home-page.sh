@@ -65,8 +65,39 @@ install_it > /dev/null
 [[ $(menu 'm["menu_items_3"]') == '["en-calibreweb", "en-front_desk_videos"]' ]]
 has '"start_url": "books/videos/stored"' < "$defs/en-front_desk_videos.json"
 again
-rm -r "$box/usr/local/calibre-web-py3"
+
+echo "- Short addresses for those pages, with the library at /books and at /library"
+goes() { local to; to="$(get -o /dev/null -w '%{redirect_url}' "$web$1")"; [[ $to =~ ^http://box\.lan(:$port)?$2$ ]] || fail "$1 goes to '$to', not $2"; }
+# shellcheck disable=SC2016 # nginx's own name
+library() { printf 'location /%s/ {\n    proxy_set_header        X-Script-Name   "/%s";\n    return 200 "the library at $uri";\n}\nlocation /libros/ {\n    proxy_set_header        X-Script-Name   "/libros";\n}\n' "$1" "$1" > "$conf/calibre-web-nginx.conf"; }
+library books
 install_it > /dev/null
+web_start
+get "$web/books/" | has "the library at /books/"
+goes /videos /books/videos/stored
+goes /videos/ /books/videos/stored
+goes /audio /books/audios/stored
+web_stop
+library library
+install_it > /dev/null
+again
+has '"start_url": "library/books/stored"' < "$defs/en-calibreweb.json"
+has '"start_url": "library/videos/stored"' < "$defs/en-front_desk_videos.json"
+has 'var LIBRARY = "/library";' < "$share/home-page.js"
+web_start
+get "$web/library/" | has "the library at /library/"
+goes /books /library/books/stored
+goes /books/ /library/books/stored
+goes /videos /library/videos/stored
+goes "/books/book/12?a=b%20c" "/library/book/12\?a=b%20c"
+goes /books/search/a%20b /library/search/a%20b
+web_stop
+printf 'location /videos/ {\n    return 200 "someone else";\n}\n' > "$conf/other.conf"
+install_it > /dev/null
+hasnt "/videos " < "$conf/front-desk-home-page.conf"
+rm -r "$conf/other.conf" "$conf/calibre-web-nginx.conf" "$box/usr/local/calibre-web-py3"
+install_it > /dev/null
+hasnt "/books" < "$conf/front-desk-home-page.conf"
 
 echo "- A Kiwix site added since"
 mkdir -p "$www/common/assets" "$box/library/zims"
