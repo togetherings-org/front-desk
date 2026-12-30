@@ -26,6 +26,8 @@ class App(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if self.path not in ("/kolibri/front-desk/api/who/", "/kolibri/front-desk/api/sign-out/"):
+            return self.reply("", status=404)
         if self.headers.get("X-Front-Desk") != "1":
             return self.reply("", status=403)
         if self.path.endswith("/sign-out/"):
