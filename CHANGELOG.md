@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0
+
+- The first version, moved out of [Faya Spot's recipe](https://github.com/togetherings-org/faya-spot) so it works on any
+  Internet-in-a-Box, in four parts that can each be turned on or off: Home page, Menu, Sign in with Kolibri, and Admin
+  passwords.
+- Turning on Sign in with Kolibri turns on Menu too, which it needs. On a new install, Sign in with Kolibri and Admin
+  passwords start only when someone says so, since they change how people sign in.
+- One shared step adds every script to the box's pages. Other projects can add theirs with a small file.
+- If the web server doesn't accept the new settings, its files go back to how they were.
+- The home page's starting groups can come from a file of your own.
+- Left behind: the second Calibre-Web, for videos, since one library is replacing the two (togetherings-org/faya-spot#61).
