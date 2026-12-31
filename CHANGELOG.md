@@ -4,8 +4,6 @@
 
 - Calibre-Web can be at another address than `/books`, such as `/library` (IIAB's `calibreweb_url1`). Front Desk reads it
   from the box, for the tiles, the search, signing in, and the Passwords page.
-- Short addresses for the library's pages: `/videos` and `/audio`, and `/books` when the library isn't there itself.
-  Older links to `/books/...` still work.
 
 ## 0.1.0
 

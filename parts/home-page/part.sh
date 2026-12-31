@@ -45,16 +45,14 @@ elif ! python3 -c 'import json, sys; json.load(open(sys.argv[1]))["tab_names"]' 
     echo "FRONT_DESK_HOME_PAGE_GROUPS must be a file like parts/home-page/home-groups.json: $hp_layout" >&2
     exit 1
 fi
-# Calibre-Web's address, and whether it has a page for each kind (older ones don't).
 hp_library="$(calibre_web_address)"
-hp_kinds=0
-if grep -qF 'data == "videos"' "$FD_ROOT/usr/local/calibre-web-py3/cps/web.py" 2>/dev/null; then hp_kinds=1; fi
 hp_groups() {
     # What's installed, for the tiles of apps IIAB has none for.
     local have="" site
     site="$(python3 -c 'import site; print(site.getsitepackages()[0])' 2>/dev/null || true)"
     [[ -d $FD_ROOT$site/edugame_hub || -d $FD_ROOT/usr/local/lib/python3/dist-packages/edugame_hub ]] && have+=" games"
-    [[ $hp_kinds -eq 1 ]] && have+=" videos"
+    # Calibre-Web's page for videos, which older ones don't have.
+    grep -qF 'data == "videos"' "$FD_ROOT/usr/local/calibre-web-py3/cps/web.py" 2>/dev/null && have+=" videos"
     [[ -f $FD_ROOT/library/www/html/bentopdf/index.html ]] && have+=" pdf-tools"
     [[ -d $FD_ROOT/library/www/offline-app-store ]] && have+=" apps"
     [[ -d $FD_ROOT/library/www/nextcloud/apps/spreed || -d $FD_ROOT/library/www/nextcloud/custom_apps/spreed ]] && have+=" chat"
@@ -125,28 +123,6 @@ location = /front-desk/usb/ {
     access_log off;
 }"
     if [[ ${FRONT_DESK_HOME_PAGE_USB_ALWAYS:-no} == yes ]]; then hp_usb=""; fi
-    # Short addresses for the library's pages, where nothing else on the box has them. With the library at /library,
-    # /books is its Books page, and older links to /books/... still work. With it at /books, that stays its first page.
-    hp_short=""
-    if [[ $hp_kinds -eq 1 ]]; then
-        for hp_pair in books:books videos:videos audio:audios; do
-            hp_name_of="/${hp_pair%%:*}"
-            if [[ $hp_name_of == "$hp_library" ]] || grep -rqsE --include='*.conf' --exclude='front-desk-*' \
-                "^[[:space:]]*location[[:space:]]+[=^~*[:space:]]*$hp_name_of(/|[[:space:]]|\{)" "$FD_ROOT/etc/nginx/conf.d"; then
-                continue
-            fi
-            hp_short+="
-location = $hp_name_of { return 302 $hp_library/${hp_pair#*:}/stored; }
-location = $hp_name_of/ { return 302 $hp_library/${hp_pair#*:}/stored; }"
-            if [[ $hp_name_of == /books ]]; then
-                hp_short+="
-location ^~ /books/ { rewrite ^/books/(.*)\$ $hp_library/\$1 redirect; }"
-            fi
-        done
-        if [[ -n $hp_short ]]; then hp_short="
-
-# Short addresses for Calibre-Web's pages.$hp_short"; fi
-    fi
     put_nginx "$hp_nginx" <<EOF
 # Front Desk (github.com/togetherings-org/front-desk): written by install.sh, don't edit.
 # The home page: ours at /home/, in place of IIAB's (which stays on disk).
@@ -164,7 +140,7 @@ location ^~ /front-desk/home-page/ {
         default_type text/html;
         expires -1;
     }
-}$hp_usb$hp_short
+}$hp_usb
 EOF
     nginx_apply
     # The first time, IIAB adds the apps and Kiwix sites it has that aren't in its menu yet (its own
