@@ -1,5 +1,5 @@
 {
-  "about": "The home page's starting groups, written into IIAB's menu.json by home-groups.py. Groups use IIAB's own menu.json keys (tab_names, menu_items_1, menu_items_2, ...); tab_order and tab_start_closed are ours. Tiles are named without their language (kolibri for en-kolibri). zim_tiles names Kiwix sites by the start of their zim_name. A tile's logo_url is one of ours (icons/front-desk-...), or one of IIAB's, used only where the box has it. With logo_from, the picture comes from the app on the box: a file in a Python package, or a full address.",
+  "about": "The home page's starting groups, written into IIAB's menu.json by home-groups.py. Groups use IIAB's own menu.json keys (tab_names, menu_items_1, menu_items_2, ...); tab_order and tab_start_closed are ours. Tiles are named without their language (kolibri for en-kolibri). zim_tiles names Kiwix sites by the start of their zim_name. A tile's logo_url is one of ours (icons/front-desk-...), or one of IIAB's, used only where the box has it. In a start_url, {calibre-web} is Calibre-Web's address on the box (books, or library). With logo_from, the picture comes from the app on the box: a file in a Python package, or a full address.",
   "tab_names": [
     "Explore",
     "Learn",
@@ -101,7 +101,7 @@
     },
     "calibreweb": {
       "title": "Books",
-      "start_url": "books/books/stored",
+      "start_url": "{calibre-web}/books/stored",
       "description": "Storybooks, textbooks, and more to read",
       "logo_url": "front-desk-books.svg"
     },
@@ -157,7 +157,7 @@
   "new_tiles": {
     "front_desk_videos": {
       "needs": "videos",
-      "start_url": "books/videos/stored",
+      "start_url": "{calibre-web}/videos/stored",
       "logo_url": "front-desk-videos.svg",
       "title": "Videos",
       "description": "Videos to watch, on many subjects"

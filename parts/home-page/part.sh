@@ -45,6 +45,7 @@ elif ! python3 -c 'import json, sys; json.load(open(sys.argv[1]))["tab_names"]' 
     echo "FRONT_DESK_HOME_PAGE_GROUPS must be a file like parts/home-page/home-groups.json: $hp_layout" >&2
     exit 1
 fi
+hp_library="$(calibre_web_address)"
 hp_groups() {
     # What's installed, for the tiles of apps IIAB has none for.
     local have="" site
@@ -59,7 +60,7 @@ hp_groups() {
     [[ -f $FD_ROOT/etc/nginx/conf.d/awstats-nginx.conf ]] && have+=" awstats"
     [[ -f $FD_ROOT/etc/nginx/conf.d/munin24-nginx.conf ]] && have+=" munin"
     local status=0
-    python3 "$here/parts/home-page/home-groups.py" "$1" "${FD_ROOT:-/}" "$hp_layout" "$here/parts/home-page/icons" "$have" || status=$?
+    python3 "$here/parts/home-page/home-groups.py" "$1" "${FD_ROOT:-/}" "$hp_layout" "$here/parts/home-page/icons" "$have" "$hp_library" || status=$?
     if [[ $status -eq 0 ]]; then
         FD_CHANGED=$((FD_CHANGED + 1))
     elif [[ $status -ne 3 ]]; then
@@ -92,8 +93,11 @@ import sys
 text = open(sys.argv[1]).read()
 line = "  // @include tiles.js\n"
 assert line in text
-sys.stdout.write(text.replace(line, open(sys.argv[2]).read(), 1))
-' "$here/parts/home-page/home-page.js" "$here/shared/tiles.js") || true
+text = text.replace(line, open(sys.argv[2]).read(), 1)
+line = "  var LIBRARY = \"/books\";"
+assert line in text
+sys.stdout.write(text.replace(line, "  var LIBRARY = \"%s\";" % sys.argv[3], 1))
+' "$here/parts/home-page/home-page.js" "$here/shared/tiles.js" "$hp_library") || true
     # The page, with the name, the logo, and the version of its files (so browsers fetch them again
     # whenever they change).
     hp_version="$(cat "$FD_ROOT$hp_dir/home-page.css" "$FD_ROOT$hp_dir/home-page.js" | sha256sum | cut -c1-12)"

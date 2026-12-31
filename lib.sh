@@ -19,6 +19,15 @@ iiab_env() {
     echo "${value:-${2:-}}"
 }
 
+# calibre_web_address: where Calibre-Web is on this box, from IIAB's web server file for it: /books, unless
+# calibreweb_url1 in IIAB's local_vars.yml says otherwise.
+calibre_web_address() {
+    local address
+    address="$(sed -nE 's|^[[:space:]]*proxy_set_header[[:space:]]+X-Script-Name[[:space:]]+"(/[A-Za-z0-9_-]+)";.*|\1|p' \
+        "$FD_ROOT/etc/nginx/conf.d/calibre-web-nginx.conf" 2>/dev/null | head -n 1 || true)"
+    echo "${address:-/books}"
+}
+
 # kolibri_here: whether Kolibri is installed as IIAB installs it. Never in test mode.
 kolibri_here() {
     [[ -z $FD_ROOT ]] && systemctl cat kolibri.service >/dev/null 2>&1

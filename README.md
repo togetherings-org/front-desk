@@ -20,6 +20,8 @@ Turn each one on or off:
 - **Sign in with Kolibri and Admin passwords change how people sign in,** so the installer asks before it turns them on.
 - **Calibre-Web needs [our version](https://github.com/togetherings-org/calibre-web)** to sign in with Kolibri. IIAB's
   has no way to.
+- **Calibre-Web can have another address.** Set `calibreweb_url1: /library` in `/etc/iiab/local_vars.yml` and run IIAB's
+  Calibre-Web role, then Front Desk. The tiles, the search, and signing in all follow it.
 - **Nextcloud needs the internet the first time,** to add two of its own apps.
 
 Planned: adding learners from a class list, tools for coaches, and a page for each person.

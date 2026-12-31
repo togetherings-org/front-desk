@@ -65,7 +65,20 @@ install_it > /dev/null
 [[ $(menu 'm["menu_items_3"]') == '["en-calibreweb", "en-front_desk_videos"]' ]]
 has '"start_url": "books/videos/stored"' < "$defs/en-front_desk_videos.json"
 again
-rm -r "$box/usr/local/calibre-web-py3"
+
+echo "- The tiles and the search follow the library to another address"
+library() { printf 'location /%s/ {\n    proxy_set_header        X-Script-Name   "/%s";\n    return 200 "the library";\n}\nlocation /libros/ {\n    proxy_set_header        X-Script-Name   "/libros";\n}\n' "$1" "$1" > "$conf/calibre-web-nginx.conf"; }
+library books
+install_it > /dev/null
+has '"start_url": "books/books/stored"' < "$defs/en-calibreweb.json"
+has 'var LIBRARY = "/books";' < "$share/home-page.js"
+library library
+install_it > /dev/null
+again
+has '"start_url": "library/books/stored"' < "$defs/en-calibreweb.json"
+has '"start_url": "library/videos/stored"' < "$defs/en-front_desk_videos.json"
+has 'var LIBRARY = "/library";' < "$share/home-page.js"
+rm -r "$conf/calibre-web-nginx.conf" "$box/usr/local/calibre-web-py3"
 install_it > /dev/null
 
 echo "- A Kiwix site added since"

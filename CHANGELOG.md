@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Calibre-Web can be at another address than `/books`, such as `/library` (IIAB's `calibreweb_url1`). Front Desk reads it
+  from the box, for the tiles, the search, signing in, and the Passwords page.
+
 ## 0.1.0
 
 - The first version, moved out of [Faya Spot's recipe](https://github.com/togetherings-org/faya-spot) so it works on any

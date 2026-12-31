@@ -37,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = "/etc/front-desk/admin-passwords.json"
 ROLES = "/opt/iiab/iiab/roles"
 CALIBRE = "/usr/local/calibre-web-py3/.venv/bin/python3"
+CALIBRE_NGINX = "/etc/nginx/conf.d/calibre-web-nginx.conf"
 JUPYTER = "/opt/iiab/jupyterhub"
 GITEA_DB = "/library/gitea/data/gitea.db"
 
@@ -237,7 +238,17 @@ else:
 
 
 class CalibreBooks(Calibre):
-    id, name, path = "calibre-books", "Books (Calibre-Web)", "/books/"
+    id, name = "calibre-books", "Library (Calibre-Web)"
+
+    @property
+    def path(self):
+        """Where IIAB put it: /books/, unless its settings say otherwise."""
+        try:
+            with open(CALIBRE_NGINX, encoding="utf-8") as f:
+                return re.search(r'X-Script-Name\s+"(/[\w-]+)"', f.read())[1] + "/"
+        except (OSError, TypeError):
+            return "/books/"
+
     db = "/library/calibre-web/config/app.db"
 
     def defaults(self):
