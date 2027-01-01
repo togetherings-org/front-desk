@@ -265,7 +265,7 @@
   }
   function theme() {
     if (host) host.setAttribute("data-theme", BoxTiles.settings.shownTheme());
-    // Pages made for it take the theme too: the app store's (github.com/togetherings-org/offline-app-store).
+    // Pages made for it take the theme too: the download pages (github.com/togetherings-org/offline-downloads), Collections.
     if (typeof window.setPageTheme === "function") window.setPageTheme(BoxTiles.settings.theme());
   }
 

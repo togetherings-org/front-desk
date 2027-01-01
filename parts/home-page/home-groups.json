@@ -41,6 +41,7 @@
     "front_desk_email": 4,
     "front_desk_pdf_tools": 4,
     "front_desk_apps": 4,
+    "front_desk_downloads": 4,
     "mediawiki": 4,
     "map_admin": 5,
     "front_desk_awstats": 5,
@@ -72,6 +73,7 @@
     "front_desk_email",
     "front_desk_pdf_tools",
     "front_desk_apps",
+    "front_desk_downloads",
     "mediawiki",
     "map_admin",
     "front_desk_awstats",
@@ -178,10 +180,17 @@
     },
     "front_desk_apps": {
       "needs": "apps",
-      "start_url": "app-store/",
+      "start_url": "downloads/android",
       "logo_url": "front-desk-apps.svg",
-      "title": "Phone apps",
+      "title": "Android apps",
       "description": "Apps for your Android phone that work without the internet"
+    },
+    "front_desk_downloads": {
+      "needs": "downloads",
+      "start_url": "downloads",
+      "logo_url": "front-desk-downloads.svg",
+      "title": "Downloads",
+      "description": "Files, programs, and websites to keep on your phone or computer"
     },
     "front_desk_chat": {
       "needs": "chat",

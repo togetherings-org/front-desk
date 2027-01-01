@@ -9,7 +9,7 @@
 # - The starting groups, written into that menu once, the first time (home-groups.json, or FRONT_DESK_HOME_PAGE_GROUPS, by
 #   home-groups.py): Learn, Library, Explore, Collaborate, and Administration, as IIAB's own
 #   "tabs", with plainer titles for some apps' tiles (Lessons (Kolibri), Books, Files...) and tiles
-#   for apps IIAB has none for (Videos, Games, PDF tools, Phone apps, Chat, AWStats, and Munin). Set once, then the admin's:
+#   for apps IIAB has none for (Videos, Games, PDF tools, Android apps, Downloads, Chat, AWStats, and Munin). Set once, then the admin's:
 #   it keeps a fingerprint of what it wrote (/var/lib/front-desk/home-page/), and once the
 #   menu or a tile is changed since (in the Admin Console, or by IIAB adding an app), it leaves it
 #   alone. While it's still ours, Kiwix sites added to the box since are put in Library on the next run.
@@ -54,7 +54,8 @@ hp_groups() {
     # Calibre-Web's page for videos, which older ones don't have.
     grep -qF 'data == "videos"' "$FD_ROOT/usr/local/calibre-web-py3/cps/web.py" 2>/dev/null && have+=" videos"
     [[ -f $FD_ROOT/library/www/html/bentopdf/index.html ]] && have+=" pdf-tools"
-    [[ -d $FD_ROOT/library/www/offline-app-store ]] && have+=" apps"
+    [[ -f $FD_ROOT/library/www/offline-android-apps/downloads/android/index.html ]] && have+=" apps"
+    [[ -f $FD_ROOT/library/www/offline-downloads/index.html ]] && have+=" downloads"
     [[ -d $FD_ROOT/library/www/nextcloud/apps/spreed || -d $FD_ROOT/library/www/nextcloud/custom_apps/spreed ]] && have+=" chat"
     [[ -f $FD_ROOT/var/lib/faya-spot/email/nextcloud-mail-added ]] && have+=" email"
     [[ -f $FD_ROOT/etc/nginx/conf.d/awstats-nginx.conf ]] && have+=" awstats"

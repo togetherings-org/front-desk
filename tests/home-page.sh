@@ -57,6 +57,19 @@ gone /library/www/html/js-menu/menu-files/menu-defs/en-front_desk_pdf_tools.json
 hasnt "pdf_tools" < "$www/home/menu.json"
 again
 
+echo "- Android apps and Downloads, when the box has their pages"
+mkdir -p "$www/../offline-android-apps/downloads/android" "$www/../offline-downloads"
+touch "$www/../offline-android-apps/downloads/android/index.html" "$www/../offline-downloads/index.html"
+install_it > /dev/null
+has '"start_url": "downloads/android"' < "$defs/en-front_desk_apps.json"
+has '"start_url": "downloads"' < "$defs/en-front_desk_downloads.json"
+[[ $(menu 'm["menu_items_4"][-2:]') == '["en-front_desk_apps", "en-front_desk_downloads"]' ]]
+[[ -f $pictures/front-desk-downloads.svg ]]
+rm -r "$www/../offline-android-apps" "$www/../offline-downloads"
+install_it > /dev/null
+hasnt "front_desk_downloads" < "$www/home/menu.json"
+again
+
 echo "- Books and Videos open their own pages of the one library, where Calibre-Web has them"
 has '"start_url": "books/books/stored"' < "$defs/en-calibreweb.json"
 mkdir -p "$box/usr/local/calibre-web-py3/cps"
