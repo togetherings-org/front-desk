@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- A Downloads tile, when the box has [offline-downloads](https://github.com/togetherings-org/offline-downloads).
+- The Phone apps tile is now Android apps, at `/downloads/android`. It needs
+  [offline-android-apps](https://github.com/togetherings-org/offline-android-apps) 0.3.0, the new name of Offline app store.
+
 ## 0.1.1
 
 - Calibre-Web can be at another address than `/books`, such as `/library` (IIAB's `calibreweb_url1`). Front Desk reads it
