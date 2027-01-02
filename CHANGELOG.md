@@ -5,6 +5,8 @@
 - A Downloads tile, when the box has [offline-downloads](https://github.com/togetherings-org/offline-downloads).
 - The Phone apps tile is now Android apps, at `/downloads/android`. It needs
   [offline-android-apps](https://github.com/togetherings-org/offline-android-apps) 0.3.0, the new name of Offline app store.
+- The same blue as Edugame, in the light and dark themes. In the dark theme, links and outlines are a lighter blue, so they're
+  easy to see. The menu has a thin light outline on other apps' pages, so it stands out from a blue header like Nextcloud's.
 
 ## 0.1.1
 

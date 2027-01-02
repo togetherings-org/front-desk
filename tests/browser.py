@@ -104,6 +104,8 @@ with sync_playwright() as p:
     page.locator("#box-toolbar select").first.select_option("dark")
     page.goto(BOX + "/home/")
     assert page.locator("html").get_attribute("data-theme") == "dark"
+    blue = page.locator("#box-toolbar .bt").evaluate("e => getComputedStyle(e).backgroundColor")
+    assert blue == "rgb(31, 68, 128)", blue  # the same as in the light theme, and as Edugame's
     account("signed in as Isatu Kamara")
 
     print("- A shared computer: when someone else signs in to Kolibri, the last person is signed out of Books")
